@@ -1,0 +1,302 @@
+/* =========================================================
+   component.css — 버튼 · 카드 · 스티커 · 패널 같은 부품
+   (색 / 글자 / 테두리 / 그림자 + 호버 + 애니메이션)
+   ========================================================= */
+
+/* ---- 글리치 강도: 첫 부분(히어로·질문)만 강한 SVG 필터, 이후 섹션은 Rubik Glitch 폰트 ---- */
+.school .glitch,.story .glitch,.ability .glitch,.city .glitch,.connected .glitch,.ending .glitch,
+.k-tag,.header2 .header-title{
+  filter:none;
+  font-family:'Rubik Glitch','Rubik','Noto Sans KR',sans-serif;
+  font-weight:400;
+}
+
+/* ============ HEADER ============ */
+.header-title{line-height:92px;font-size:22px;letter-spacing:.5px;white-space:nowrap}
+.header2{background:rgba(207,73,62,.97)}
+
+
+/* ---- 헤더 메뉴: 헤더에 마우스를 올리면 나타남 ---- */
+.header::after{
+  background:var(--rb-solid);
+  scale:0 1;transform-origin:0 50%;
+  transition:scale .7s cubic-bezier(.2,.8,.2,1);
+}
+.header:hover::after,.header:focus-within::after{scale:1 1}
+
+.gnav-hint{
+  font-size:14px;letter-spacing:3px;color:#2fe6ff;
+  transition:opacity .25s,translate .35s;
+}
+.gnav-hint::before{
+  content:"";display:inline-block;width:8px;height:8px;margin-right:12px;
+  border-radius:50%;background:#ff3d9a;animation:hint-dot 1.4s ease-in-out infinite;
+}
+.header:hover .gnav-hint,.header:focus-within .gnav-hint{opacity:0;translate:24px 0}
+
+.gnav a{
+  position:relative;padding:6px 2px;
+  font-size:18px;letter-spacing:.5px;line-height:1.15;color:#fff;
+  opacity:0;translate:0 -22px;pointer-events:none;
+  transition:opacity .25s,translate .25s,color .2s,scale .2s;
+}
+.gnav a:nth-child(1){--i:0}
+.gnav a:nth-child(2){--i:1}
+.gnav a:nth-child(3){--i:2}
+.gnav a:nth-child(4){--i:3}
+.gnav a:nth-child(5){--i:4}
+.header:hover .gnav a,.header:focus-within .gnav a{
+  opacity:1;translate:0 0;pointer-events:auto;
+  transition:opacity .4s calc(var(--i)*70ms),translate .55s cubic-bezier(.2,.9,.3,1.35) calc(var(--i)*70ms),color .2s,scale .2s;
+}
+.gnav a::after{
+  content:"";position:absolute;left:-4px;right:-4px;bottom:-3px;height:4px;
+  background:var(--rb-solid);transform:rotate(-1.5deg);
+  scale:0 1;transform-origin:0 50%;transition:scale .3s cubic-bezier(.2,.8,.2,1);
+}
+.gnav a:hover,.gnav a:focus-visible{scale:1.1;outline:none}
+.gnav a:hover::after,.gnav a:focus-visible::after{scale:1 1}
+
+/* ============ HERO ============ */
+.btn-watch{
+  text-align:center;line-height:53px;font-size:29px;
+  background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.28);
+  transition:background .25s,color .25s,scale .25s,box-shadow .25s;
+}
+
+/* ============ QUESTION ============ */
+.q-title{font-size:66px;line-height:77px}
+.q-text{font-size:19px;line-height:37px}
+.q-sub{font-size:44px;line-height:52px}
+
+/* ============ SCHOOL ============ */
+.s-title{font-size:60px;line-height:70px}
+.s-sub{text-align:center;font-size:23px;line-height:28px}
+
+.sticker{
+  background:#e8ff2b;color:#000;display:flex;align-items:center;justify-content:center;gap:16px;
+  box-shadow:-10px 11px 0 #000;
+  transition:scale .25s,box-shadow .25s;
+}
+.st-family{box-shadow:8px 10px 0 #000}
+.sticker .disp{color:#000}
+.st-name b{font-size:25px}
+.st-name span{font-size:20px;font-weight:500}
+.st-age{gap:8px}
+.st-age b{font-size:22px}
+.st-age em{font-size:17px;font-style:normal}
+.st-hobby b{font-size:23px}
+.st-hobby2{box-shadow:-8px 8px 0 #000}
+.st-hobby2 span{font-size:17px;font-weight:500}
+.st-family{justify-content:flex-start;padding-left:22px;gap:12px}
+.st-family b{font-size:23px}
+.st-family span{font-size:22px;font-weight:500}
+
+/* ============ STORY / EPISODES ============ */
+.story-text{text-align:center;font-size:21.5px;line-height:41px}
+.ep-no{font-size:14px;color:#1fe0ff}
+.ep-img{border:3px dashed #e8ff2b;padding:2px;transition:scale .35s,border-color .35s}
+.ep-title{text-align:center;font-size:24px;line-height:32px}
+.ep-title::after{
+  content:"";position:absolute;left:50%;top:42px;width:170px;height:4px;margin-left:-85px;
+  background:#ff3d9a;transform:rotate(-1deg);box-shadow:6px 6px 0 -1px rgba(255,255,255,.55);
+}
+.ep-desc{text-align:center;font-size:13px;line-height:26px;font-weight:400}
+.ep-more{
+  border-radius:14px;background:#222;border:1px solid #555;
+  text-align:center;font-size:12px;line-height:24px;
+  transition:background .25s,color .25s,border-color .25s;
+}
+
+/* ============ ABILITY ============ */
+.boy{text-align:center;font-size:62px;line-height:64px}
+
+.ab-title{
+  background:#e8ff2b;color:#000;
+  box-shadow:14px 15px 0 #000;display:flex;align-items:center;justify-content:center;gap:14px;
+}
+.ab-title b{font-size:56px;color:#000}
+.ab-title span{font-size:28px;font-weight:700}
+.ab-sub{background:#e8ff2b;color:#000;text-align:center;line-height:37px;font-size:15px;font-weight:700}
+
+.ab-box{background:#000}
+.ab-h{font-size:17px;font-weight:700}
+.ab-h::after{content:"";position:absolute;left:0;bottom:-6px;width:72px;height:3px;background:#ff3d9a;transform:rotate(-1.5deg)}
+.ab-p{font-size:13.5px;line-height:25.4px;font-weight:400}
+.ab-p b{font-weight:700}
+.ab-tag-sm{background:#e8ff2b;color:#000;text-align:center;line-height:44px;font-size:18px;box-shadow:-6px 6px 0 #000}
+
+.ab-life{background:#000}
+.ab-box2{background:#000}
+.ab2-h{font-size:22px;font-weight:700;line-height:28px}
+.ab2-h::after{content:"";position:absolute;right:-6px;left:-6px;bottom:-8px;height:3px;background:#ff3d9a;transform:rotate(-.8deg)}
+.ab2-p{text-align:right;font-size:13.5px;line-height:25px;font-weight:400}
+.ab-tag-boy{background:#e8ff2b;color:#000;text-align:center;line-height:57px;font-size:21px;font-weight:700;box-shadow:-8px 8px 0 #000}
+.ab-slab{
+  background:#e8ff2b;box-shadow:-14px 16px 0 #000;
+  display:flex;align-items:center;padding-left:38px;
+}
+.ab-slab span{font-size:32px;line-height:1;color:#000;white-space:nowrap}
+
+/* ============ CITY / RELATIONSHIP ============ */
+.glass{border:1px solid rgba(150,170,255,.65);background:rgba(90,110,255,.12);overflow:hidden}
+.glass i{position:absolute;inset:0;background-repeat:no-repeat}
+.gA i{background-position:-280px -287px}
+.gB i{background-position:-51px -934px}
+
+.c-hero-box{border:1px solid rgba(150,170,255,.6);background:rgba(255,255,255,.06);overflow:hidden}
+.c-hero{font-size:64px;line-height:83px}
+.c-hero-echo{opacity:.85;line-height:83px}
+.c-story{font-size:36px;line-height:40px}
+.c-body{font-size:19px;font-weight:700;line-height:36.7px}
+.c-body p+p{margin-top:31px}
+.c-thread{
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.55));
+  box-shadow:0 0 6px rgba(255,255,255,.6);border-radius:2px;
+}
+
+.rel-box{
+  background:linear-gradient(135deg,rgba(70,70,215,.55),rgba(150,100,255,.40));
+  border:1px solid rgba(190,200,255,.55);
+}
+.rel-title{text-align:right;font-size:60px;line-height:73px}
+.rel-text{text-align:right;font-size:19px;line-height:37px}
+
+/* 인물 카드 */
+.card .frame{
+  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(220,200,255,.30) 60%,rgba(255,255,255,.22));
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.card img{transition:scale .35s}
+.k-tag{background:rgba(8,8,40,.78);padding:4px 14px;font-size:17px;line-height:24px;white-space:nowrap}
+.k-desc{
+  padding:9px 12px;background:rgba(0,0,0,.5);text-align:center;font-size:12.5px;line-height:20px;
+  font-weight:500;white-space:nowrap;
+}
+.k-name{text-align:center;white-space:nowrap}
+.k-name b{display:block;font-size:33px;line-height:40px}
+.k-name span{display:block;font-size:27px;font-weight:400;line-height:34px}
+
+/* ============ CONNECTED ============ */
+.cn-a,.cn-b{font-size:38px;line-height:52px}
+.cn-c{text-align:right;font-size:38px;line-height:47px}
+.cn-d{font-size:40px;line-height:52px}
+
+.panel1{background:rgba(45,30,30,.42)}
+.p1-kr{text-align:center;font-size:36px;line-height:44px}
+.p1-en{font-size:62px;line-height:72px}
+.panel2{background:rgba(60,40,40,.4)}
+.panel2 p{text-align:center;font-size:19px;line-height:38px}
+
+/* ============ ENDING ============ */
+.e-kr{text-align:center;font-size:40px;line-height:52px}
+.e-en{font-size:62px;line-height:68px}
+.e-info p{text-align:center;font-size:18.5px;line-height:33px}
+
+
+/* =========================================================
+   ANIMATION  (CSS 전용 · JavaScript 없음)
+   - 스크롤 등장: animation-timeline:view() 지원 브라우저에서만 동작
+     (미지원 브라우저는 애니메이션 없이 그대로 보임)
+   - transform(회전)과 겹치지 않도록 translate / scale / opacity 만 사용
+   - fill-mode 는 backwards: 끝나면 원래 값으로 돌아가 호버 효과가 살아있음
+   ========================================================= */
+@keyframes hero-in{from{opacity:0;translate:-70px 0}to{opacity:1;translate:0 0}}
+@keyframes pop-in{
+  0%{opacity:0;scale:.45}
+  70%{opacity:1;scale:1.1}
+  100%{opacity:1;scale:1}
+}
+@keyframes rise{from{opacity:0;translate:0 46px}to{opacity:1;translate:0 0}}
+@keyframes slide-l{from{opacity:0;translate:-90px 0}to{opacity:1;translate:0 0}}
+@keyframes slide-r{from{opacity:0;translate:90px 0}to{opacity:1;translate:0 0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow-x{from{scale:0 1}to{scale:1 1}}
+@keyframes grow-y{from{scale:1 0}to{scale:1 1}}
+@keyframes thread-in{
+  from{transform:rotate(-31deg) scaleY(0)}
+  to{transform:rotate(-31deg) scaleY(1)}
+}
+@keyframes logo-pulse{0%,100%{scale:1}50%{scale:1.14}}
+@keyframes logo-wiggle{0%,100%{rotate:0deg}25%{rotate:-16deg}50%{rotate:12deg}75%{rotate:-6deg}}
+@keyframes hint-dot{0%,100%{opacity:1;scale:1}50%{opacity:.25;scale:.6}}
+@keyframes glitch-jitter{
+  0%,90%,100%{translate:0 0}
+  91%{translate:-4px 1px}
+  93%{translate:5px -2px}
+  95%{translate:-3px 0}
+  97%{translate:2px 1px}
+}
+
+/* ---- 페이지 로드 시 ---- */
+.logo-icon{animation:logo-pulse 2.8s ease-in-out infinite;transform-origin:50% 60%}
+.header:hover .logo-icon{animation:logo-wiggle .6s ease}
+.hero-title{animation:hero-in .9s cubic-bezier(.2,.8,.2,1) .15s backwards}
+.btn-watch1{animation:pop-in .6s cubic-bezier(.2,.8,.2,1) .7s backwards}
+.btn-watch2{animation:pop-in .6s cubic-bezier(.2,.8,.2,1) .9s backwards}
+
+/* ---- 글리치: 큰 제목은 가끔 흔들리고, 모든 글리치 글자는 호버 시 흔들림 ---- */
+.q-title.glitch{animation:glitch-jitter 3.6s steps(1) infinite}
+
+/* ---- 호버 ---- */
+.btn-watch:hover{background:var(--rb-solid);border-color:transparent;color:#fff;scale:1.06;box-shadow:0 0 24px rgba(77,141,255,.55)}
+.sticker:hover{scale:1.07}
+.ep:hover .ep-img{scale:1.03;border-color:#ff2d3d;filter:drop-shadow(0 0 12px rgba(45,91,255,.75))}
+.ep-more:hover{background:var(--rb-solid);border-color:transparent;color:#fff}
+.card img:hover{scale:1.06}
+.glass{transition:border-color .3s,background .3s}
+.glass:hover{border-color:#fff;background:rgba(90,110,255,.25)}
+
+/* ---- 글자 호버: 레드 → 블루 그라데이션 ---- */
+@keyframes rb-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.gnav a:hover,.gnav a:focus-visible,
+.q-title:hover,.q-text:hover,.q-sub:hover,
+.s-title:hover,.s-sub:hover,.story-text:hover,
+.ep-no:hover,.ep-title:hover,.ep-desc:hover,
+.boy:hover,.ab-h:hover,.ab-p:hover,.ab2-h:hover,.ab2-p:hover,
+.c-hero:hover,.c-story:hover,.c-body:hover,.rel-title:hover,.rel-text:hover,
+.k-name b:hover,.k-name span:hover,
+.cn-a:hover,.cn-b:hover,.cn-c:hover,.cn-d:hover,
+.p1-kr:hover,.p1-en:hover,.panel2 p:hover,
+.e-kr:hover,.e-en:hover,.e-info p:hover{
+  background:var(--rb-text);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:rb-flow 1.4s ease-in-out infinite alternate;
+}
+
+/* ---- 웹(거미줄) 이미지: 원본 PNG가 한쪽에서 잘려 있어 잘린 쪽을 부드럽게 페이드 ---- */
+.web-left{
+  -webkit-mask-image:linear-gradient(90deg,#000 84%,transparent 100%);
+          mask-image:linear-gradient(90deg,#000 84%,transparent 100%);
+}
+.web-right{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 16%);
+}
+
+/* ---- 스크롤 등장 ---- */
+@supports (animation-timeline:view()){
+  .q-text,.q-sub,.s-title,.s-sub,.story-text,.c-story,.c-body,.c-hero-box,
+  .rel-box,.cn-a,.cn-b,.cn-c,.cn-d,.panel1,.panel2,.e-kr,.e-en,.e-info p,
+  .ep,.glass,.card>*{
+    animation:rise linear backwards;
+    animation-timeline:view();
+    animation-range:entry 5% entry 55%;
+  }
+
+  .sticker,.ab-title,.ab-sub,.ab-tag-sm,.ab-tag-boy,.ab-slab,
+  .ab-cyan1,.ab-cyan2,.ab-cyan3{
+    animation:pop-in linear backwards;
+    animation-timeline:view();
+    animation-range:entry 0% entry 70%;
+  }
+
+  .ab-box,.web-left,.c-gwen{animation:slide-l linear backwards;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .ab-box2,.ab-life,.web-right{animation:slide-r linear backwards;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .c-miles{animation:fade linear backwards;animation-timeline:view();animation-range:entry 0% entry 80%}
+
+  .bar{transform-origin:0 50%;animation:grow-x linear backwards;animation-timeline:view();animation-range:entry 0% entry 80%}
+  .bar-v{transform-origin:50% 0;animation:grow-y linear backwards;animation-timeline:view();animation-range:entry 0% entry 80%}
+  .c-thread{animation:thread-in linear backwards;animation-timeline:view();animation-range:entry 0% entry 90%}
+}

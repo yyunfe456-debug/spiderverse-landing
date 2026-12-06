@@ -1,0 +1,27 @@
+/* =========================================================
+   common.css — 사이트 전체 공통 스타일
+   (PC 1440px 기준 / JavaScript 미사용 / 이미지 경로: images/파일명.png)
+   ========================================================= */
+html{background:hsl(0,0%,0%);scroll-behavior:smooth}
+
+/* 호버 색상: 레드 → 블루 그라데이션 */
+:root{
+  --rb-text:linear-gradient(90deg,#ff4d5e 0%,#b46bff 50%,#4d8dff 100%);
+  --rb-solid:linear-gradient(90deg,#ff2d3d 0%,#2d5bff 100%);
+}
+
+body{
+  /* 1440px 원본 캔버스를 유지하고 뷰포트에 맞춰 전체를 동일 비율로 축소 */
+  width:1440px;
+  min-width:0;
+  zoom:min(1, calc(100vw / 1440px));
+  overflow-x:hidden;
+  color:#fff;
+  font-family:'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  font-weight:500;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* 디스플레이 폰트 / 글리치 */
+.disp{font-family:'Rubik','Noto Sans KR',sans-serif;font-weight:900;color:#fff;line-height:1.15}
+.glitch{filter:url(#glitch)}

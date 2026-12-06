@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPIDER-VERSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Rubik:wght@900&family=Rubik+Glitch&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/component.css">
+<link rel="stylesheet" href="css/utility.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- 글리치 효과용 SVG 필터 (JS 없이 CSS filter로 사용) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="glitch" x="-3%" y="-8%" width="106%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.002 0.09" numOctaves="1" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 1" result="m"/>
+    <feComponentTransfer in="m" result="q">
+      <feFuncR type="discrete" tableValues="0.5 0.5 0.5 0.28 0.5 0.5 0.74 0.5 0.5 0.5"/>
+    </feComponentTransfer>
+    <feDisplacementMap in="SourceGraphic" in2="q" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <svg class="logo-icon" viewBox="0 0 41 38" aria-hidden="true">
+    <g stroke="#2fd9ff" stroke-width="2.2" fill="none" stroke-linecap="round">
+      <path d="M13 14 L3 6 M12 18 L2 17 M12 22 L3 30 M15 25 L10 36"/>
+      <path d="M28 14 L38 6 M29 18 L39 17 M29 22 L38 30 M26 25 L31 36"/>
+    </g>
+    <ellipse cx="20.5" cy="23" rx="7" ry="9.5" fill="#ff4fa0"/>
+    <circle cx="20.5" cy="11" r="4.6" fill="#ff4fa0"/>
+  </svg>
+  <span class="header-title disp">SPIDER-VERSE</span>
+    <span class="gnav-hint disp" aria-hidden="true">MENU</span>
+    <nav class="gnav disp" aria-label="주 메뉴">
+      <a href="#home">HOME</a>
+      <a href="#story">STORY</a>
+      <a href="#ability">ABILITY</a>
+      <a href="#characters">CHARACTERS</a>
+      <a href="#connected">CONNECTED</a>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <img class="hero-title" src="images/spider_titel.png" alt="SPIDER-MAN">
+  <a class="btn-watch btn-watch1 disp" href="#">Watch Now</a>
+  <a class="btn-watch btn-watch2 disp" href="#">Watch Now</a>
+</section>
+
+<!-- ================= QUESTION ================= -->
+<section class="question">
+  <h2 class="q-title disp glitch">DO YOU KNOW<br>SPIDER-MAN?</h2>
+  <p class="q-text">
+    도시속 하늘을 걸어다니는 스파이더맨, 당신은 그가 누군지 안다고 생각하나요?<br>
+    마스크속의 얼굴이 과연 하나인지 몇개인지 수많은 얼굴들을 담아내는 걸지도 모릅니다.<br>
+    안다고 생각했던 그가 어쩌면 당신이 예상했던 사람이 아니라면 어떨것 같나요?<br>
+    당신이 알던 스파이더맨 이야기는 수많은 스파이더맨 이야기들중 하나일뿐,<br>
+    지금부터 완전히 달라진 이야기가 펼쳐집니다.
+  </p>
+  <p class="q-sub disp glitch">Are you sure there's only one Spider-Man?</p>
+</section>
+
+<!-- ================= SCHOOL ================= -->
+<section class="school" id="story">
+  <h2 class="s-title disp glitch">JUST AN ORDINARY TEENAGER.</h2>
+  <p class="s-sub">평범한 한 명의 십 대 소년.</p>
+
+  <div class="sticker st-name"><b class="disp glitch">Miles Morales</b><span>마일스 모랄레스</span></div>
+  <div class="sticker st-age"><b class="disp glitch">age 13</b><em class="disp">Brooklyn, New York</em></div>
+  <div class="sticker st-hobby"><b class="disp glitch">HOBBY</b></div>
+  <div class="sticker st-hobby2"><span>그래피티, 힙합</span></div>
+  <div class="sticker st-family"><b class="disp glitch">FAMILY</b><span>아버지(경찰관), 어머니(간호사)</span></div>
+
+  <img class="web-left no-max"  src="images/web_left.png" alt="">
+  <img class="web-right no-max" src="images/wep_right.png" alt="">
+</section>
+
+<!-- ================= STORY (EPISODES) ================= -->
+<section class="story">
+  <p class="story-text">
+    마일스 모랄레스는 브루클린에서 삼촌과 함께 살고 있다.<br>
+    학교와 가족, 친구들 사이에서 자신만의 자리를 찾아가던 그는 예상치 못한 사건들을 마주하게 된다.
+  </p>
+
+  <article class="ep ep1">
+    <span class="ep-no disp">ep. 1</span>
+    <img class="ep-img" src="images/ep1.png" alt="THE BITE">
+    <h3 class="ep-title disp glitch">THE BITE</h3>
+    <p class="ep-desc">삼촌 애런과 함께하던중<br>정체불명 거미에 물리게 되는데,</p>
+    <a class="ep-more" href="#">더보기 +</a>
+  </article>
+
+  <article class="ep ep2">
+    <span class="ep-no disp">ep. 2</span>
+    <img class="ep-img" src="images/ep2.png" alt="SOMETHING IS WRONG">
+    <h3 class="ep-title disp glitch">SOMETHING IS WRONG</h3>
+    <p class="ep-desc">이후 머리카락에 손이 붙는등 자신의 몸에 나타난<br>변화를 통제하지 못하게 된다.</p>
+    <a class="ep-more" href="#">더보기 +</a>
+  </article>
+
+  <article class="ep ep3">
+    <span class="ep-no disp">ep. 3</span>
+    <img class="ep-img" src="images/ep3.png" alt="NEW POWERS">
+    <h3 class="ep-title disp glitch">NEW POWERS</h3>
+    <p class="ep-desc">자신도 모르게 벽에 달라붙는 등 자신의 몸에 특별한 능력이<br>생겼다는 것을 깨닫게 된다.</p>
+    <a class="ep-more" href="#">더보기 +</a>
+  </article>
+</section>
+
+<!-- ================= ABILITY ================= -->
+<section class="ability" id="ability">
+  <h2 class="boy disp glitch">ONE BOY, TWO LIVES</h2>
+
+  <div class="ab-cyan1 bg-cyan"></div>
+  <div class="ab-title"><b class="disp glitch">ABILITY</b><span>능력</span></div>
+  <div class="ab-sub">투명화, 전기 충격, 스파이더 센스</div>
+
+  <div class="ab-box">
+    <h4 class="ab-h ab-h1">고유능력</h4>
+    <p class="ab-p ab-p1">첫번째 능력 카멜레온 처럼 몸이<br>투명해질 수 있다. 두번째 능력 손에서 강한 전<br>기를 쏴 상대를 제압할수 있다. 이 두가지 능력<br>은 마일스 만의 고유 능력이다.</p>
+    <h4 class="ab-h ab-h2">기본 능력</h4>
+    <p class="ab-p ab-p2"><b>벽타기_</b> 손과 발이 어디든 달라 붙는다.<br><b>스파이더 센스_</b> 위험이 닥치면 예미한 감각<br>으로 미리 감지 할 수 있다.<br><b>초인적 신체 능력_</b> 힘,&nbsp; 민첩성, 점프력<br>이 일반인과는 크게 차이난다.</p>
+  </div>
+  <div class="ab-tag-sm disp glitch">Spider-Man</div>
+
+  <div class="ab-cyan2 bg-cyan"></div>
+  <div class="ab-cyan3 bg-cyan"></div>
+  <div class="ab-life"><img src="images/life.png" alt=""></div>
+
+  <div class="ab-box2">
+    <h4 class="ab2-h">두 개의 삶, 그리고 하나의 선택</h4>
+    <p class="ab2-p">교실에서는 눈에 띄지 않으려 애쓰던 소년이, 마스크를<br>쓰자 도시를 가로지르기 시작한다. 달라진 건 능력만이<br>아닌, 자기 자신을 믿기 시작했다는 것이다.</p>
+  </div>
+  <div class="ab-tag-boy">평범한 소년</div>
+  <div class="ab-slab"><span class="disp glitch">Ordinary Student</span></div>
+</section>
+
+<!-- ================= CITY ================= -->
+<section class="city">
+  <img class="c-miles no-max" src="images/hooded_miles.png" alt="">
+  <div class="glass gA"><i style="background-image:url(images/hooded_miles.png)"></i></div>
+  <div class="glass gB"><i style="background-image:url(images/hooded_miles.png)"></i></div>
+
+  <div class="c-hero-box">
+    <h2 class="c-hero disp glitch">BE YOUR OWN<br>SPIDER-MAN.</h2>
+    <h2 class="c-hero c-hero-echo flip-y disp glitch" aria-hidden="true">SPIDER-MAN.</h2>
+  </div>
+  <h3 class="c-story disp glitch">EVERY HERO HAS A DIFFERENT STORY.</h3>
+  <div class="c-body">
+    <p>브루클린의 하늘을 가로지르는 수많은 날들을 보내던중,&nbsp; 자신과는 다른 모습과 능력을 가진 수많<br>은 스파이더맨을 만나게 되어버린다.</p>
+    <p>입자가속기의 여파로 차원의 균열이 생기면서, 서로 다른 평행우주에서 온 중년의 피터 B. 파<br>커, 스파이더 그웬, 스파이더맨 느와르, 페니 파커, 스파이더 햄이 마일스의 세계로 넘어오게된다.<br>이후 여러 스파이더맨들과 힘을 합쳐 세계의 붕괴를 막아내려 애를 쓰는데.,</p>
+  </div>
+  <img class="c-gwen no-max" src="images/hooded_gwen.png" alt="">
+  <i class="c-thread"></i>
+
+  <div class="rel-box" id="characters">
+    <h2 class="rel-title disp glitch">RELATIONSHIP<br>DIAGRAM</h2>
+    <p class="rel-text">영화의 중심인 마일스 모랄리스를 포함한 5인의 소개이다.<br>조력자, 파트너, 빌런, 등 다양한 포지션이 소개된다. 모든 마일스와 이어지는 인물들이며 각각 인<br>물들도 특징이 있다.</p>
+  </div>
+
+  <!-- 인물 카드 -->
+  <div class="card k-peter">
+    <i class="frame"></i><img src="images/peter.png" alt="피터 B 파커">
+    <span class="k-tag disp">E-616</span>
+    <p class="k-desc">다른 평행우주에서 넘어온 중년의 피터 파커로,<br>서투른 마일스를 가르치는 스승이자 멘토 역할로 등장</p>
+    <div class="k-name"><b class="disp glitch">Sub-character</b><span>피터 B 파커</span></div>
+  </div>
+
+  <div class="card k-miles">
+    <i class="frame"></i><img src="images/miles.png" alt="마일스 모랄리스">
+    <span class="k-tag disp">E-1610</span>
+    <p class="k-desc">아프리카계. 푸에르토리코계 소년<br>자신만의 방식으로 스파이더맨이 되어가는 인물</p>
+    <div class="k-name"><b class="disp glitch">Main character</b><span>마일스 모랄리스</span></div>
+  </div>
+
+  <div class="card k-gwen">
+    <i class="frame"></i><img src="images/gwen.png" alt="스파이더 그웬">
+    <span class="k-tag disp">E-65</span>
+    <p class="k-desc">다른 차원에서 온 여성 스파이더맨<br>뛰어난 전투 능력과 민첩성, 유연하고 역동적인 움직임이 특징</p>
+    <div class="k-name"><b class="disp glitch">Sub-character</b><span>스파이더 그웬</span></div>
+  </div>
+
+  <div class="card k-aaron">
+    <i class="frame"></i><img src="images/spider_character.png" alt="애런 데이비스">
+    <span class="k-tag disp">E-1610</span>
+    <p class="k-desc">다른 평행우주에서 넘어온 중년의 피터 파커로,<br>서투른 마일스를 가르치는 스승이자 멘토 역할을 합니다.</p>
+    <div class="k-name"><b class="disp glitch">Ally &amp; Villain</b><span>애런데이비스</span></div>
+  </div>
+
+  <div class="card k-king">
+    <i class="frame"></i><img src="images/kingpin.png" alt="킹핀">
+    <span class="k-tag disp">E-1610</span>
+    <p class="k-desc">죽은 가족들을 되찾기 위새 차원 이동기를 가동해 평행 우<br>주의 충돌을 일으키는 메인 빌런</p>
+    <div class="k-name"><b class="disp glitch">Villain</b><span>킹핀</span></div>
+  </div>
+</section>
+
+<!-- ================= CONNECTED ================= -->
+<section class="connected" id="connected">
+  <div class="header header2">
+    <svg class="logo-icon" viewBox="0 0 41 38" aria-hidden="true">
+      <g stroke="#2fd9ff" stroke-width="2.2" fill="none" stroke-linecap="round">
+        <path d="M13 14 L3 6 M12 18 L2 17 M12 22 L3 30 M15 25 L10 36"/>
+        <path d="M28 14 L38 6 M29 18 L39 17 M29 22 L38 30 M26 25 L31 36"/>
+      </g>
+      <ellipse cx="20.5" cy="23" rx="7" ry="9.5" fill="#ff4fa0"/>
+      <circle cx="20.5" cy="11" r="4.6" fill="#ff4fa0"/>
+    </svg>
+    <span class="header-title disp">SPIDER-VERSE</span>
+    <span class="gnav-hint disp" aria-hidden="true">MENU</span>
+    <nav class="gnav disp" aria-label="주 메뉴">
+      <a href="#home">HOME</a>
+      <a href="#story">STORY</a>
+      <a href="#ability">ABILITY</a>
+      <a href="#characters">CHARACTERS</a>
+      <a href="#connected">CONNECTED</a>
+    </nav>
+  </div>
+
+  <i class="bar-v bg-cyan"></i>
+  <h3 class="cn-a disp glitch">Parallel Universe</h3>
+  <i class="bar bg-cyan bar-a"></i>
+  <h3 class="cn-b disp glitch">Beyond Worlds</h3>
+
+  <div class="panel1">
+    <p class="p1-kr">차원을 넘어 연결된 두 인물</p>
+    <h2 class="p1-en disp glitch">Connected Beyond Dimensions</h2>
+  </div>
+
+  <div class="panel2">
+    <p>어색한 첫만남, 엉켜버린 시작으로 둘의 관계는 시작 된다,&nbsp; 10대, 또래라는 공통점과 같은 무게를<br>
+    짊어진 히어로 라는 조건은 둘만의 연대감을 더욱이 깊게 생기게 하는 계기가 된다. 세상을 구하는<br>
+    중에도 둘의 사이는 우정과 사랑 그 사이 중간에서 서로의 유대를 만들어간다.<br>
+    이후 함께 막아낸 차원의 붕괴, 그리고 찾아온 두 사람의 작별 과연<br>
+    두사람은 차원의 벽을 뒤어넘어 다시 만날수 있을까?</p>
+  </div>
+
+  <i class="bar bg-cyan bar-b"></i>
+  <i class="bar bg-cyan bar-c"></i>
+  <i class="bar bg-cyan bar-d"></i>
+  <h3 class="cn-c disp glitch">Intertwined<br>Destinies</h3>
+  <h3 class="cn-d disp glitch">ACROSS DIMENSIONS</h3>
+</section>
+
+<!-- ================= ENDING ================= -->
+<footer class="ending">
+  <p class="e-kr">누구나 그 가면을 쓸 수 있다.</p>
+  <h2 class="e-en disp glitch">ANYONE CAN WEAR THE MASK.</h2>
+  <div class="e-info">
+    <p>스파이더맨: 뉴 유니버스 (Spider-Man: Into the Spider-Verse) 개봉 2018.12.12<br>
+    상영시간 117분 | 등급 12세 이상 관람가 | 장르 애니메이션, 액션, SF<br>
+    감독 밥 퍼시케티, 피터 램지, 로드니 로스먼 | 각본 필 로드, 로드니 로스먼<br>
+    음악 대니얼 펨버턴 출연 셔메이크 무어(엄상현), 제이크 존슨(김기철), 헤일리 스타인펠드(박선영),<br>
+    마허샬라 알리(홍진욱), 리브 슈라이버(김기현)</p>
+    <p class="e-gap">제작 소니 픽처스 애니메이션, 컬럼비아 픽처스, 마블 엔터테인먼트 |</p>
+    <p class="e-gap2">배급 소니 픽처스 엔터테인먼트 코리아<br>
+    제91회 아카데미 시상식 장편 애니메이션상<br>
+    제76회 골든 글로브 시상식 장편 애니메이션상</p>
+    <p class="e-copy">ⓒ 2018 Sony Pictures Animation Inc. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

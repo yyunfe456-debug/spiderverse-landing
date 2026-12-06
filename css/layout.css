@@ -1,0 +1,196 @@
+/* =========================================================
+   layout.css — 헤더 · 섹션 · 푸터 배치
+   (섹션 높이/배경, 모든 요소의 left·top·width·height·회전 좌표)
+   ========================================================= */
+section,header,footer{position:relative;width:100%}
+section>*,footer>*{position:absolute;white-space:nowrap}
+
+/* ============ HEADER ============ */
+.header{height:92px;background:#000;position:relative;z-index:10}
+/* 메인 헤더는 상단 고정 (본문은 헤더 높이만큼 아래에서 시작) */
+body{padding-top:92px}
+.header:not(.header2){position:fixed;top:0;left:0;right:0;width:100%;z-index:10000}
+/* 메뉴로 이동할 때 고정 헤더에 제목이 가려지지 않도록 */
+#home,#story,#ability,#characters,#connected{scroll-margin-top:104px}
+.logo-icon{position:absolute;left:57px;top:27px;width:41px;height:38px}
+.header-title{position:absolute;left:131px;top:0}
+.header::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px}
+.gnav{position:absolute;right:57px;top:0;height:100%;display:flex;align-items:center;gap:46px}
+.gnav-hint{position:absolute;right:57px;top:0;line-height:92px}
+
+/* ============ HERO ============ */
+.hero{height:1055px;background:url(../images/hero.png) center top/cover no-repeat}
+.hero-title{left:30px;top:205px;width:883px;height:auto}
+.btn-watch{top:639px;width:207px;height:55px}
+.btn-watch1{left:141px}
+.btn-watch2{left:377px}
+
+/* ============ QUESTION ============ */
+.question{height:931px;background:url(../images/question.png) center top/cover no-repeat}
+.q-title{left:66px;top:228px}
+.q-text{left:70px;top:449px}
+.q-sub{left:216px;top:798px}
+
+/* ============ SCHOOL ============ */
+.school{height:862px;background:url(../images/school.png) center top/cover no-repeat;z-index:2;overflow:visible}
+.s-title{left:214px;top:153px}
+.s-sub{left:0;width:1492px;top:244px}
+
+.st-name{left:73px;top:338px;width:420px;height:80px;transform:rotate(-12deg)}
+.st-age{left:62px;top:475px;width:322px;height:52px;transform:rotate(-3deg)}
+.st-hobby{left:1013px;top:489px;width:190px;height:52px;transform:rotate(22deg)}
+.st-hobby2{left:1090px;top:565px;width:175px;height:48px;transform:rotate(32deg)}
+.st-family{left:846px;top:599px;width:480px;height:62px;transform:rotate(14deg)}
+
+.web-left{left:-186px;top:738px;width:395px;height:559px}
+.web-right{left:1163px;top:540px;width:377px;height:568px}
+
+/* ============ STORY / EPISODES ============ */
+.story{height:796px;background:#000}
+.story-text{left:0;width:1528px;top:38px}
+.ep{top:260px;height:480px}
+.ep1{left:129px;width:356px}
+.ep2{left:528px;width:414px}
+.ep3{left:976px;width:384px}
+.ep>*{position:absolute;white-space:nowrap}
+.ep-no{left:2px;top:-34px}
+.ep-img{left:0;top:0}
+.ep1 .ep-img{width:356px;height:239px}
+.ep2 .ep-img{width:414px;height:239px}
+.ep3 .ep-img{width:384px;height:239px}
+.ep-title{left:0;width:100%;top:252px}
+.ep-desc{left:0;width:100%;top:337px}
+.ep3 .ep-desc{top:332px}
+.ep-more{left:50%;margin-left:-48px;top:423px;width:95px;height:26px}
+
+/* ============ ABILITY ============ */
+.ability{height:892px;background:url(../images/tow_lives.png) center top/cover no-repeat;z-index:3;overflow:visible}
+.boy{left:0;width:1504px;top:-18px}
+
+.ab-cyan1{left:34px;top:234px;width:85px;height:26px;transform:rotate(-38deg)}
+.ab-title{left:64px;top:209px;width:484px;height:100px;transform:rotate(-12deg);z-index:2}
+.ab-sub{left:143px;top:352px;width:243px;height:37px;z-index:3}
+
+.ab-box{left:115px;top:366px;width:313px;height:383px}
+.ab-box>*{position:absolute;white-space:nowrap}
+.ab-h{left:21px}
+.ab-h1{top:44px}
+.ab-p{left:21px}
+.ab-p1{top:80px}
+.ab-h2{top:195px}
+.ab-p2{top:233px}
+.ab-tag-sm{left:344px;top:732px;width:148px;height:44px;transform:rotate(-8deg)}
+
+.ab-cyan2{left:1368px;top:98px;width:78px;height:24px;transform:rotate(30deg)}
+.ab-cyan3{left:1142px;top:281px;width:100px;height:28px;z-index:2}
+.ab-life{left:1158px;top:128px;width:282px;height:229px}
+.ab-life img{position:absolute;left:16px;top:20px;width:262px;height:183px}
+.ab-box2{left:961px;top:297px;width:389px;height:301px}
+.ab-box2>*{position:absolute;white-space:nowrap}
+.ab2-h{right:36px;top:40px}
+.ab2-p{right:36px;top:99px}
+.ab-tag-boy{left:1203px;top:504px;width:178px;height:57px;transform:rotate(-10deg);z-index:3}
+.ab-slab{left:1089px;top:602px;width:470px;height:84px;transform:rotate(16deg)}
+
+/* ============ CITY / RELATIONSHIP ============ */
+.city{height:2541px;background:url(../images/city.png) center top/cover no-repeat;z-index:1}
+.c-miles{left:658px;top:-106px}
+.gA{left:938px;top:181px;width:502px;height:468px}
+.gB{left:709px;top:828px;width:481px;height:330px;transform:rotate(1.5deg)}
+
+.c-hero-box{left:15px;top:0;width:603px;height:354px}
+.c-hero{position:absolute;left:68px;top:158px}
+.c-hero-echo{top:328px}
+.c-story{left:83px;top:407px}
+.c-body{left:79px;top:462px}
+.c-gwen{left:11px;top:576px}
+.c-thread{left:232px;top:1074px;width:3px;height:402px;transform-origin:50% 0;transform:rotate(-31deg)}
+
+.rel-box{left:569px;top:1161px;width:792px;height:321px}
+.rel-box>*{position:absolute;white-space:nowrap}
+.rel-title{right:31px;top:23px}
+.rel-text{right:31px;top:190px}
+
+/* 인물 카드: 중심점(0×0) 기준 */
+.card{width:0;height:0}
+.card>*{position:absolute}
+.k-tag{transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.k-desc{width:345px;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.k-name{transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+
+/* Peter */
+.k-peter{left:350px;top:1709px}
+.k-peter .frame{left:-137px;top:-137px;width:274px;height:274px;transform:rotate(-10.6deg)}
+.k-peter img{left:-139px;top:-139px}
+.k-peter .k-tag{left:-167px;top:-176px;--r:-12deg}
+.k-peter .k-desc{left:-32px;top:-149px;--r:-10deg}
+.k-peter .k-name{left:55px;top:192px;--r:-8deg}
+/* Miles */
+.k-miles{left:751px;top:1920px}
+.k-miles .frame{left:-191px;top:-191px;width:382px;height:382px;transform:rotate(-5.3deg)}
+.k-miles img{left:-188px;top:-188px}
+.k-miles .k-tag{left:-143px;top:-256px;--r:-4deg}
+.k-miles .k-desc{left:3px;top:-218px;--r:-2deg}
+.k-miles .k-name{left:41px;top:238px;--r:-5deg}
+/* Gwen */
+.k-gwen{left:1178px;top:1827px}
+.k-gwen .frame{left:-140px;top:-187px;width:279px;height:288px;transform:rotate(14.4deg)}
+.k-gwen img{left:-143px;top:-193px}
+.k-gwen .k-tag{left:94px;top:-270px;--r:-8deg}
+.k-gwen .k-desc{left:-60px;top:-213px;width:366px;--r:-4deg}
+.k-gwen .k-name{left:-26px;top:144px;--r:16.5deg}
+/* Aaron */
+.k-aaron{left:302px;top:2148px}
+.k-aaron .frame{left:-137px;top:-128px;width:274px;height:274px;transform:rotate(-28.2deg)}
+.k-aaron img{left:-162px;top:-153px}
+.k-aaron .k-tag{left:-127px;top:-167px;--r:-12deg}
+.k-aaron .k-desc{left:17px;top:-148px;--r:-12deg}
+.k-aaron .k-name{left:108px;top:170px;--r:-27deg}
+/* Kingpin */
+.k-king{left:1218px;top:2262px}
+.k-king .frame{left:-138px;top:-138px;width:276px;height:276px;transform:rotate(35deg)}
+.k-king img{left:-167px;top:-167px}
+.k-king .k-tag{left:113px;top:-197px;--r:0deg}
+.k-king .k-desc{left:-17px;top:-153px;--r:0deg}
+.k-king .k-name{left:-93px;top:144px;--r:28deg}
+
+/* ============ CONNECTED ============ */
+.connected{height:1489px;background:url(../images/connected.png) center top/cover no-repeat}
+.header2{position:absolute;left:0;top:0;width:100%;z-index:10}
+.header2 .logo-icon{left:104px}
+.header2 .header-title{left:177px}
+.header2 .gnav,.header2 .gnav-hint{right:104px}
+.bar,.bar-v{position:absolute}
+.bar-v{left:218px;top:174px;width:11px;height:171px}
+.bar{width:209px;height:11px}
+.bar-a{left:779px;top:287px}
+.bar-b{left:261px;top:987px}
+.bar-c{left:1115px;top:951px}
+.bar-d{left:1035px;top:1105px}
+.cn-a{left:250px;top:197px}
+.cn-b{left:642px;top:314px}
+.cn-c{left:0;width:316px;top:1025px}
+.cn-d{left:745px;top:1139px}
+
+.panel1{left:191px;top:513px;width:1139px;height:228px}
+.panel1>*{position:absolute;white-space:nowrap}
+.p1-kr{left:0;width:100%;top:41px}
+.p1-en{left:59px;top:105px}
+.panel2{left:378px;top:779px;width:821px;height:262px}
+.panel2 p{position:absolute;left:0;width:100%;top:29px;white-space:nowrap}
+
+/* ============ ENDING ============ */
+.ending{
+  height:1363px;
+  background:
+    url(../images/ending.png) center top/1440px 836px no-repeat,
+    linear-gradient(180deg,#ec7162 0,#ec7162 739px,#b55f5e 892px,#744653 1045px,#302b49 1197px,#151d41 1312px,#151d41 100%);
+}
+.e-kr{left:0;width:1528px;top:456px}
+.e-en{left:265px;top:524px}
+.e-info{left:0;top:0;width:1454px;height:100%}
+.e-info p{position:absolute;left:0;width:100%;white-space:nowrap}
+.e-info p:nth-child(1){top:709px}
+.e-info .e-gap{top:898px}
+.e-info .e-gap2{top:972px}
+.e-info .e-copy{top:1115px}

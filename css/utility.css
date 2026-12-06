@@ -1,0 +1,10 @@
+/* =========================================================
+   utility.css — 한 가지 일만 하는 작은 클래스
+   (다른 CSS 뒤에 불러오므로 같은 우선순위에서 항상 이긴다)
+   ========================================================= */
+.bg-cyan{background:#2fe6ff}
+.no-max{max-width:none}
+.flip-y{transform:scaleY(-1)}
+.nowrap{white-space:nowrap}
+.t-center{text-align:center}
+.t-right{text-align:right}

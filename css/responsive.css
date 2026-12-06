@@ -1,0 +1,13 @@
+/* =========================================================
+   responsive.css — 비율 유지형 반응형
+   - 실제 축소 처리는 common.css의 body zoom에서 수행
+   - 1440px 원본 좌표와 PC 레이아웃은 어떤 화면 너비에서도 재배치하지 않음
+   - 접근성: 모션 줄이기 설정을 켠 사용자는 모든 애니메이션/전환을 끈다
+   ========================================================= */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none !important;
+    transition:none !important;
+    scroll-behavior:auto !important;
+  }
+}
